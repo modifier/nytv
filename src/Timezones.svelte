@@ -7,7 +7,7 @@
 
 <div class="timezones">
 {#each timezones as timezone}
-    <Timezone timezone={timezone.timezoneName} offset={timezone.offset}/>
+    <Timezone {timezone}/>
 {/each}
 </div>
 

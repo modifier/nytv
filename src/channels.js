@@ -1,200 +1,328 @@
+// Проверено 30.12.2026. source — страница вещателя, video — HLS, url — встраиваемый плеер.
+function youtube(id, source) {
+    return {
+        url: `https://www.youtube.com/embed/${id}?autoplay=1&playsinline=1`,
+        source: source || `https://www.youtube.com/watch?v=${id}`
+    };
+}
+
+// Время начала в UTC. Скрываем разовые эфиры при следующей загрузке.
+const specialExpiry = '2027-01-01T09:00:00Z';
+
+function special(id, start) {
+    return { ...youtube(id), start, expires: specialExpiry };
+}
+
 export default [
-    {
-        timezoneName: 'Europe/Dublin',
-        title: 'TG4',
-        countryCode: 'ie',
-        url: 'https://www.tg4.ie/en/player/watch-live/home/',
-        video: 'https://csm-e-tg4ie.tls1Gqama .yospace.com/csm/live/195340990.m3u8',
-        lang: 'EN'
-    },
-    {
-        timezoneName: 'Europe/London',
-        title: 'Sky News',
-        countryCode: 'gb',
-        url: 'https://www.youtube.com/embed/9Auq9mYxFEE?autoplay=1',
-        lang: 'EN'
-    },
-    {
-        timezoneName: 'Asia/Seoul',
-        title: 'Central TV',
-        countryCode: 'kp',
-        url: 'https://kcnawatch.org/korea-central-tv-livestream/',
-        lang: 'KO'
-    },
-    {
-        timezoneName: 'Asia/Seoul',
-        title: 'KBS',
-        countryCode: 'kr',
-        url: 'https://www.youtube.com/embed/RBLlQUb5A0w?autoplay=1',
-        lang: 'KO'
-    },
-    {
-        timezoneName: 'Asia/Seoul',
-        title: 'Arirang TV',
-        countryCode: 'kr',
-        url: 'https://www.youtube.com/embed/tw1Bl8huNHg?autoplay=1',
-        lang: 'EN'
-    },
-    {
-        timezoneName: 'Pacific/Fiji',
-        title: 'Fiji TV',
-        countryCode: 'fj',
-        url: 'https://livestream.com/accounts/19514369/events/6947821/player?enableInfoAndActivity=true&defaultDrawer&autoPlay=true&mute=false',
-        lang: 'EN'
-    },
-    {
-        timezoneName: 'Pacific/Auckland',
-        title: 'Parliament',
-        countryCode: 'nz',
-        url: 'https://ondemand.parliament.nz',
-        video: 'https://ptvlive.kordia.net.nz/out/v1/daf20b9a9ec5449dadd734e50ce52b74/index.m3u8',
-        lang: 'EN'
-    },
-    {
-        timezoneName: 'Pacific/Guam',
-        title: 'Fox 6',
-        countryCode: 'gu',
-        url: 'https://livestream.com/accounts/10612724/events/8102121/player?enableInfoAndActivity=true&defaultDrawer=&autoPlay=true',
-        lang: 'EN'
-    },
-    {
-        timezoneName: 'Australia/Sydney',
-        title: 'ABC News',
-        countryCode: 'au',
-        url: 'https://www.youtube.com/embed/W1ilCy6XrmI?autoplay=1',
-        lang: 'EN'
-    },
     {
         timezoneName: 'Asia/Tokyo',
         title: 'NHK World',
         countryCode: 'jp',
-        url: 'https://www3.nhk.or.jp/nhkworld/common/player/tv/live/embed/embed.html',
-        lang: 'JP'
+        lang: 'EN',
+        ...youtube('IimtbuqYIE8', 'https://www.youtube.com/@NHKWORLDJAPAN/live')
+    },
+    {
+        timezoneName: 'Asia/Seoul',
+        title: 'Сеул · 2027',
+        countryCode: 'kr',
+        lang: 'KO',
+        ...special('iRVuCQgnMi4', '31 дек · 13:30')
+    },
+    {
+        timezoneName: 'Asia/Yakutsk',
+        title: 'НВК Саха',
+        countryCode: 'ru',
+        lang: 'SAH/RU',
+        video: 'https://live-saha.cdnvideo.ru/saha/saha/playlist.m3u8',
+        source: 'https://nvk-online.ru/online/'
+    },
+    {
+        timezoneName: 'Asia/Irkutsk',
+        title: 'АИСТ · Иркутск',
+        countryCode: 'ru',
+        lang: 'RU',
+        video: 'https://live2-aisttv.cdnvideo.ru/aisttv2/aisttv.sdp/playlist.m3u8',
+        source: 'https://aisttv.ru/'
+    },
+    {
+        timezoneName: 'Asia/Hong_Kong',
+        title: 'Гонконг · 2027',
+        countryCode: 'hk',
+        lang: 'ZH/EN',
+        ...special('9ZmGmObEO5g', '31 дек · 15:11')
     },
     {
         timezoneName: 'Asia/Taipei',
-        title: 'FTVN',
+        title: 'Тайбэй · 2027',
         countryCode: 'tw',
-        url: 'https://www.youtube.com/embed/XGEmg3vhrzU?autoplay=1',
-        lang: 'CN'
+        lang: 'ZH',
+        source: 'https://www.youtube.com/watch?v=eU_FmspT3F4',
+        start: '31 дек · 15:50',
+        expires: specialExpiry
     },
     {
-        timezoneName: 'Asia/Shanghai',
-        title: 'CGTN',
-        countryCode: 'cn',
-        url: 'https://www.cgtn.com/tv',
-        video: 'https://news.cgtn.com/resource/live/english/cgtn-news.m3u8',
-        lang: 'EN'
+        timezoneName: 'Asia/Singapore',
+        title: 'CNA',
+        countryCode: 'sg',
+        lang: 'EN',
+        ...youtube('-PWMxjBgr0k', 'https://www.youtube.com/@channelnewsasia/live')
+    },
+    {
+        timezoneName: 'Asia/Novosibirsk',
+        title: 'Сибирь 24',
+        countryCode: 'ru',
+        lang: 'RU',
+        video: 'https://live-gtrk.smotrim.ru/vgtrk/novosibirsk/sibir24-hd/index.m3u8',
+        source: 'https://www.nsktv.ru/onair/sibir_24/'
+    },
+    {
+        timezoneName: 'Asia/Krasnoyarsk',
+        title: 'ТВК · Красноярск',
+        countryCode: 'ru',
+        lang: 'RU',
+        video: 'https://air.tvk6.ru/tvk24/index.m3u8',
+        source: 'https://tvknews.ru/'
+    },
+    {
+        timezoneName: 'Asia/Bangkok',
+        title: 'Бангкок · 2027',
+        countryCode: 'th',
+        lang: 'TH',
+        source: 'https://www.youtube.com/@ICONSIAM/streams',
+        expires: specialExpiry
+    },
+    {
+        timezoneName: 'Asia/Yangon',
+        title: 'Myanmar ITV',
+        countryCode: 'mm',
+        lang: 'EN',
+        video: 'https://s.myanmaritv.com/hls/mitv.m3u8',
+        source: 'https://www.myanmaritv.com/mitv-live'
+    },
+    {
+        timezoneName: 'Asia/Yangon',
+        title: 'DVB TV',
+        countryCode: 'mm',
+        lang: 'MY',
+        video: 'https://live-stream.dvb.no/hls/stream_src/index.m3u8',
+        source: 'https://burmese.dvb.no/'
+    },
+    {
+        timezoneName: 'Asia/Omsk',
+        title: '12 канал · Омск',
+        countryCode: 'ru',
+        lang: 'RU',
+        video: 'https://12channel.bonus-tv.ru/cdn/12channel/playlist.m3u8',
+        source: 'https://12-kanal.ru/'
+    },
+    {
+        timezoneName: 'Asia/Bishkek',
+        title: 'УТРК',
+        countryCode: 'kg',
+        lang: 'KY/RU',
+        video: 'https://stream.utrk.kg/tv/utrk2026/playlist.m3u8',
+        source: 'https://utrk.kg/live/tv'
     },
     {
         timezoneName: 'Asia/Dhaka',
-        title: 'TV One',
+        title: 'Jamuna TV',
         countryCode: 'bd',
-        url: 'https://www.tvoneuk.tv',
-        video: 'https://cdn.appv.jagobd.com:444/c3VydmVyX8RpbEU9Mi8xNy8yMDE0GIDU6RgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcGVMZEJCTEFWeVN3PTOmdFsaWRtaW51aiPhnPTI/tvoneuksni.stream/playlist.m3u8',
-        lang: 'EN'
+        lang: 'BN',
+        ...youtube('oMEN4rhz-Zc', 'https://www.youtube.com/@JamunaTVbd/live')
     },
     {
-        timezoneName: 'Indian/Maldives',
-        title: 'Maldives TV',
-        countryCode: 'mv',
-        url: 'https://maldivestv.mv',
-        video: 'https://58bdd3c8ef31c.streamlock.net/live/smil:maldivestv.smil/playlist.m3u8',
-        lang: 'EN'
+        timezoneName: 'Asia/Kathmandu',
+        title: 'Capital TV HD',
+        countryCode: 'np',
+        lang: 'NE',
+        video: 'https://streaming.tvnepal.com/hls/capitaltv/capitaltv.m3u8',
+        source: 'https://capitaltvhd.com/'
     },
     {
-        timezoneName: 'Asia/Karachi',
-        title: 'ARY News',
-        countryCode: 'pk',
-        url: 'https://www.youtube.com/embed/38IEolI8f-w?autoplay=1',
-        lang: 'EN'
+        timezoneName: 'Asia/Kolkata',
+        title: 'Мумбаи · 2027',
+        countryCode: 'in',
+        lang: 'EN',
+        ...special('qvYQrJV_cV0', '31 дек · 18:15')
     },
     {
-        timezoneName: 'Asia/Tashkent',
-        title: 'Uzreport TV',
-        countryCode: 'uz',
-        url: 'https://uzreport.news/live',
-        video: 'https://vspnmy3kvpzu7q.data.mediastore.eu-central-1.amazonaws.com/live.m3u8',
-        lang: 'EN'
+        timezoneName: 'Asia/Kolkata',
+        title: 'CNN-News18',
+        countryCode: 'in',
+        lang: 'EN',
+        video: 'https://n18syndication.akamaized.net/bpk-tv/CNN_News18_NW18_MOB/output01/master.m3u8',
+        source: 'https://www.news18.com/livetv/'
+    },
+    {
+        timezoneName: 'Asia/Yekaterinburg',
+        title: 'ОТВ · Урал',
+        countryCode: 'ru',
+        lang: 'RU',
+        video: 'https://vd.obltv.ru/watch/air.m3u8',
+        source: 'https://obltv.ru/live'
+    },
+    {
+        timezoneName: 'Asia/Almaty',
+        title: 'Астана ТВ',
+        countryCode: 'kz',
+        lang: 'KK/RU',
+        url: 'https://live.astanatv.kz/embed/astana?adquiet=on',
+        source: 'https://astanatv.kz/ru/live'
+    },
+    {
+        timezoneName: 'Asia/Kabul',
+        title: 'RTA 1',
+        countryCode: 'af',
+        lang: 'PS/FA',
+        video: 'https://rta-tv.akamaized.net/live/SD/RTA-1/RTA/RTA-1.m3u8',
+        source: 'https://rta.af/broadcasts'
     },
     {
         timezoneName: 'Asia/Dubai',
-        title: 'Oman TV',
-        countryCode: 'om',
-        url: 'http://part.gov.om/part/omanTVMobashir.html',
-        lang: 'AR'
-    },
-    {
-        timezoneName: 'Asia/Dubai',
-        title: 'Dubai One',
+        title: 'Дубай · 2027',
         countryCode: 'ae',
-        url: 'https://www.awaan.ae/live/10/One-Tv',
-        video: 'https://dminnvll.cdn.mangomolo.com/dubaione/smil:dubaione.stream.smil/playlist.m3u8',
-        lang: 'EN'
+        lang: 'EN',
+        ...special('e9eUa-Ab06Q', '31 дек · 17:00')
+    },
+    {
+        timezoneName: 'Europe/Samara',
+        title: 'Самара 24',
+        countryCode: 'ru',
+        lang: 'RU',
+        video: 'https://live-gtrk.smotrim.ru/vgtrk/samara/samara24-hd/index.m3u8',
+        source: 'https://tvsamara.ru/channels/samara-24/'
+    },
+    {
+        timezoneName: 'Europe/Samara',
+        title: 'Самара-ГИС',
+        countryCode: 'ru',
+        lang: 'RU',
+        video: 'https://tv.samaragis.ru/new/new/tracks-v1a1/mono.m3u8',
+        source: 'https://samaragis.ru/efir/'
+    },
+    {
+        timezoneName: 'Asia/Tehran',
+        title: 'Tehran TV',
+        countryCode: 'ir',
+        lang: 'FA',
+        url: 'https://telewebion.ir/live/tehran',
+        source: 'https://telewebion.ir/live/tehran'
+    },
+    {
+        timezoneName: 'Europe/Moscow',
+        title: 'Москва 24',
+        countryCode: 'ru',
+        lang: 'RU',
+        url: 'https://www.m24.ru/tv',
+        source: 'https://www.m24.ru/live'
+    },
+    {
+        timezoneName: 'Europe/Moscow',
+        title: 'Первый канал',
+        countryCode: 'ru',
+        lang: 'RU',
+        source: 'https://www.1tv.ru/live'
     },
     {
         timezoneName: 'Europe/Istanbul',
         title: 'TRT World',
         countryCode: 'tr',
-        url: 'https://www.youtube.com/embed/CV5Fooi8YJA?autoplay=1',
-        lang: 'EN'
+        lang: 'EN',
+        video: 'https://tv-trtworld.medya.trt.com.tr/master.m3u8',
+        source: 'https://www.youtube.com/@trtworld/live'
     },
     {
-        timezoneName: 'Europe/Moscow',
-        title: 'Channel One',
+        timezoneName: 'Europe/Tallinn',
+        title: 'ETV+',
+        countryCode: 'ee',
+        lang: 'RU',
+        url: 'https://otse.err.ee/k/etvpluss/otse',
+        source: 'https://etvpluss.err.ee/otse'
+    },
+    {
+        timezoneName: 'Europe/Kaliningrad',
+        title: 'Каскад',
         countryCode: 'ru',
-        url: 'https://www.1tv.ru/iframed/embedlive.html',
-        lang: 'RU'
+        lang: 'RU',
+        url: 'https://kaskad.tv/efir',
+        source: 'https://kaskad.tv/efir'
     },
     {
-        timezoneName: 'Europe/Moscow',
-        title: 'BelRos',
-        countryCode: 'by',
-        url: 'https://belros.tv',
-        video: 'https://live3.mediacdn.ru/sr1/tro/playlist.m3u8',
-        lang: 'RU'
+        timezoneName: 'Asia/Jerusalem',
+        title: 'i24NEWS',
+        countryCode: 'il',
+        lang: 'EN',
+        ...youtube('2vHbeDNtbU0', 'https://www.youtube.com/@i24NEWS_EN/live')
     },
     {
-        timezoneName: 'Africa/Nairobi',
-        title: 'Universal TV',
-        countryCode: 'so',
-        url: 'https://www.universaltvsomali.net/home',
-        lang: 'EN'
+        timezoneName: 'Europe/Brussels',
+        title: 'Euronews',
+        countryCode: 'be',
+        lang: 'RU',
+        ...youtube('lwYzwdBiaho', 'https://www.youtube.com/@euronewsru/live')
     },
     {
-        timezoneName: 'Africa/Nairobi',
-        title: 'KTN News',
-        countryCode: 'ke',
-        url: 'https://www.youtube.com/embed/live_stream?channel=UCKVsdeoHExltrWMuK0hOWmg&autoplay=1',
-        lang: 'EN'
+        timezoneName: 'Europe/Paris',
+        title: 'France 24',
+        countryCode: 'fr',
+        lang: 'EN',
+        ...youtube('HvZt-nh9sGg', 'https://www.france24.com/en/live')
     },
     {
-        timezoneName: 'Africa/Johannesburg',
-        title: 'CNBC',
-        countryCode: 'za',
-        url: 'https://www.youtube.com/embed/live_stream?channel=UCsba91UGiQLFOb5DN3Z_AdQ&autoplay=1',
-        lang: 'EN'
+        timezoneName: 'Europe/London',
+        title: 'Лондон · 2027',
+        countryCode: 'gb',
+        lang: 'EN',
+        ...special('xTdk07zjml4', '31 дек · 23:00')
     },
     {
-        timezoneName: 'Europe/Gibraltar',
-        title: 'GBC',
-        countryCode: 'gi',
-        url: 'https://www.gbc.gi/tv/watch-live',
-        lang: 'EN'
+        timezoneName: 'Europe/London',
+        title: 'Sky News',
+        countryCode: 'gb',
+        lang: 'EN',
+        ...youtube('53SxFKpbKDE', 'https://www.youtube.com/@SkyNews/live')
     },
     {
-        timezoneName: 'Africa/Cairo',
-        title: 'Nile TV',
-        countryCode: 'eg',
-        redirect: 'https://www.maspero.eg/wps/portal/home/tv/channels/niletv/',
-        lang: 'EN'
+        timezoneName: 'Europe/London',
+        title: 'Sky · Весь мир',
+        countryCode: 'gb',
+        lang: 'EN',
+        ...special('q4VMCe9NDug', '31 дек · 06:30')
     },
     {
-        timezoneName: 'Europe/Stockholm',
-        title: 'Expressen TV',
-        countryCode: 'se',
-        url: 'https://www.squidtv.net/europe/sweden/sweden-013.html',
-        video: 'https://httpcache0-03837-cachelive2.dna.ip-only.net/03837-cachelive2/smil:03837_tx2_720p/playlist.m3u8',
-        lang: 'SE'
+        timezoneName: 'Atlantic/Cape_Verde',
+        title: 'TV Cidade',
+        countryCode: 'cv',
+        lang: 'PT/KEA',
+        video: 'https://stmv1.srvif.com/tvcidade/tvcidade/playlist.m3u8',
+        source: 'https://tvcidade.cv/'
     },
+    {
+        timezoneName: 'Atlantic/Azores',
+        title: 'RTP Açores',
+        countryCode: 'pt',
+        lang: 'PT',
+        source: 'https://www.rtp.pt/play/direto/rtpacores'
+    },
+    {
+        timezoneName: 'America/Nuuk',
+        title: 'KNR 1',
+        countryCode: 'gl',
+        lang: 'KL/DA',
+        ...youtube('xP4IQFTgVQU', 'https://knr.gl/da/tv/live')
+    },
+    {
+        timezoneName: 'America/Argentina/Buenos_Aires',
+        title: 'Todo Noticias',
+        countryCode: 'ar',
+        lang: 'ES',
+        ...youtube('cb12KmMMDJA', 'https://tn.com.ar/envivo/24hs/')
+    },
+    {
+        timezoneName: 'America/Sao_Paulo',
+        title: 'Canal Gov',
+        countryCode: 'br',
+        lang: 'PT',
+        ...youtube('N_mB1gg8uGY', 'https://www.youtube.com/@canalgov/live')
+    }
 ];

@@ -1,52 +1,26 @@
 import { writable } from 'svelte/store';
-import { sortedChannels, allTimezones } from './channelUtils';
+import { sortedChannels } from './channelUtils';
 
 function createNyTvStore() {
+    // Индекс меняется при обновлении каталога и после окончания спецэфиров.
+    const saved = localStorage.getItem('selectedChannelUrl');
     const { subscribe, update } = writable({
-        selectedChannel: parseInt(localStorage.getItem('selectedChannel'), 10) || 0,
+        selectedChannel: Math.max(0, sortedChannels.findIndex(channel => channel.source === saved)),
         needToScrollIntoView: true
     });
 
+    function select(channelId, needToScrollIntoView) {
+        const count = sortedChannels.length;
+        const selectedChannel = (channelId + count) % count;
+        localStorage.setItem('selectedChannelUrl', sortedChannels[selectedChannel].source);
+        return { selectedChannel, needToScrollIntoView };
+    }
+
     return {
         subscribe,
-        setChannel: (channelId) => update(state => {
-            localStorage.setItem('selectedChannel', channelId);
-
-            return ({
-                ...state,
-                selectedChannel: channelId,
-            });
-        }),
-        nextChannel: () => update(state => {
-            let channelId = state.selectedChannel + 1;
-
-            if (channelId >= sortedChannels.length) {
-                channelId = 0;
-            }
-
-            localStorage.setItem('selectedChannel', channelId);
-
-            return ({
-                ...state,
-                selectedChannel: channelId,
-                needToScrollIntoView: true,
-            });
-        }),
-        prevChannel: () => update(state => {
-            let channelId = state.selectedChannel - 1;
-
-            if (channelId < 0) {
-                channelId = sortedChannels.length - 1;
-            }
-
-            localStorage.setItem('selectedChannel', channelId);
-
-            return ({
-                ...state,
-                selectedChannel: channelId,
-                needToScrollIntoView: true,
-            });
-        }),
+        setChannel: id => update(() => select(id, false)),
+        nextChannel: () => update(state => select(state.selectedChannel + 1, true)),
+        prevChannel: () => update(state => select(state.selectedChannel - 1, true)),
         resetScrollIntoView: () => update(state => ({
             ...state,
             needToScrollIntoView: false,

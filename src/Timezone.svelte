@@ -3,14 +3,13 @@
     import Channels from './Channels.svelte';
 
     export let timezone;
-    export let offset;
 
     let timeString = getTime();
 
     function getTime() {
         const date = new Date();
 
-        return date.toLocaleTimeString('ru-RU', {hour: '2-digit', minute: '2-digit', timeZone: timezone});
+        return date.toLocaleTimeString('ru-RU', {hour: '2-digit', minute: '2-digit', timeZone: timezone.timezoneName});
     }
 
     onMount(() => {
@@ -26,11 +25,11 @@
 
 <div class="timezone">
     <div class="timezone__header">
-        <h3>UTC{offset}</h3>
+        <h3>{timezone.utc}</h3>
         <p>{timeString}</p>
     </div>
 
-    <Channels {offset} />
+    <Channels channels={timezone.channels} />
 </div>
 
 <style>

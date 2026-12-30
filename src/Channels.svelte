@@ -1,10 +1,7 @@
 <script>
     import Channel from './Channel.svelte';
-    import { channelsByTimezoneOffsets } from './channelUtils';
 
-    export let offset;
-
-    let channels = channelsByTimezoneOffsets[offset];
+    export let channels;
 </script>
 
 {#each channels as channel}

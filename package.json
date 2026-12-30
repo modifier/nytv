@@ -3,6 +3,7 @@
   "version": "1.0.0",
   "scripts": {
     "build": "rollup -c",
+    "test": "node --experimental-default-type=module scripts/checkChannels.mjs",
     "dev": "rollup -c -w",
     "start": "sirv public"
   },
@@ -18,7 +19,6 @@
     "video.js": "^7.10.2"
   },
   "dependencies": {
-    "countries-and-timezones": "^2.3.1",
     "sirv-cli": "^1.0.0"
   }
 }

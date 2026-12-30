@@ -1,6 +1,6 @@
 <script>
     import { nytvStore } from './store.js';
-    import {onDestroy, onMount} from 'svelte';
+    import {onMount} from 'svelte';
     import {getCountryName} from './countryNames';
 
     export let channel;
@@ -9,20 +9,16 @@
 
     let flagClass;
 
-    let unsubscribe;
-
     let countryName;
 
     onMount(() => {
-        unsubscribe = nytvStore.subscribe(state => {
+        return nytvStore.subscribe(state => {
             if (state.needToScrollIntoView && state.selectedChannel === channel.id) {
-                channelElement && channelElement.scrollIntoView();
+                channelElement && channelElement.scrollIntoView({ block: 'nearest' });
                 nytvStore.resetScrollIntoView();
             }
         });
     });
-
-    onDestroy(unsubscribe);
 
     function selectChannel() {
         nytvStore.setChannel(channel.id);
@@ -37,11 +33,14 @@
      on:click={selectChannel}
      bind:this={channelElement}>
     <div class="channel__title">
-        <span class="channel__name">{ channel.title }</span> <span class="channel__lang">({ channel.lang })</span>
+        <span class="channel__name">{ channel.title }{#if !channel.video && !channel.url} ↗{/if}</span> <span class="channel__lang">({ channel.lang })</span>
     </div>
     <div class="channel__country">
         <i class={flagClass}></i> { countryName }
     </div>
+    {#if channel.start}
+        <small>{channel.start} UTC</small>
+    {/if}
 </div>
 
 <style>

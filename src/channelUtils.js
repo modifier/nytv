@@ -1,55 +1,42 @@
-import ct from 'countries-and-timezones';
-import channels from './channels';
+import channels from './channels.js';
 
-const timezoneReg = /([-+]\d+):(\d+)/;
+function getOffset(timeZone, date) {
+    const parts = new Intl.DateTimeFormat('en', { timeZone, timeZoneName: 'longOffset' })
+        .formatToParts(date);
+    const zone = parts.find(part => part.type === 'timeZoneName').value;
+    if (zone === 'GMT') return 0;
+    const [hours, minutes] = zone.slice(4).split(':').map(Number);
+    return (zone[3] === '-' ? -1 : 1) * (hours * 60 + minutes);
+}
 
-export const sortedChannels = sortChannelsByTimezones(channels);
+function formatOffset(minutes) {
+    if (!minutes) return '';
+    const sign = minutes < 0 ? '−' : '+';
+    const value = Math.abs(minutes);
+    const fraction = value % 60;
+    return sign + Math.floor(value / 60) + (fraction ? ':' + String(fraction).padStart(2, '0') : '');
+}
 
-function sortChannelsByTimezones(channels) {
-    return [...channels].sort((channelA, channelB) => {
-        const offsetA = getTimezoneOffset(channelA);
-        const offsetB = getTimezoneOffset(channelB);
+export function buildGuide(date) {
+    const sortedChannels = channels
+        .filter(channel => !channel.expires || date < new Date(channel.expires))
+        .map(channel => ({ ...channel, offset: getOffset(channel.timezoneName, date) }))
+        .sort((a, b) => b.offset - a.offset);
 
-        return compareTimezones(offsetA, offsetB);
+    const groups = new Map();
+    sortedChannels.forEach((channel, id) => {
+        const { offset, timezoneName } = channel;
+        if (!groups.has(offset)) {
+            groups.set(offset, {
+                timezoneName,
+                utc: 'UTC' + formatOffset(offset),
+                channels: []
+            });
+        }
+        groups.get(offset).channels.push({ ...channel, id });
     });
+
+    return { sortedChannels, allTimezones: [...groups.values()] };
 }
 
-function getTimezoneOffset(channel) {
-    const timezone = ct.getTimezone(channel.timezoneName);
-
-    return 'dstOffsetStr' in timezone ? timezone.dstOffsetStr : timezone.utcOffsetStr;
-}
-
-function getChannelsByTimezoneOffsets() {
-    const channelsByTimezones = {};
-    for (let id = 0; id < sortedChannels.length; id++) {
-        const channel = sortedChannels[id];
-        const offset = getTimezoneOffset(channel);
-
-        channelsByTimezones[offset] = [...channelsByTimezones[offset] || [], {...channel, id}];
-    }
-
-    return channelsByTimezones;
-}
-
-export const channelsByTimezoneOffsets = getChannelsByTimezoneOffsets();
-
-function compareTimezones(a, b) {
-    const [_a, signedValueA] = a.match(timezoneReg);
-    const [_b, signedValueB] = b.match(timezoneReg);
-
-    let offsetA = parseInt(signedValueA, 10);
-    let offsetB = parseInt(signedValueB, 10);
-
-    return (offsetA > offsetB ? 1 : (offsetA === offsetB ? 0 : -1));
-}
-
-function getAllTimezones() {
-    return [...Object.entries(channelsByTimezoneOffsets)]
-        .map(([offset, channels]) => ({timezoneName: channels[0].timezoneName, offset}))
-        .sort((a, b) => {
-            return compareTimezones(a.offset, b.offset);
-        });
-}
-
-export const allTimezones = getAllTimezones();
+export const { sortedChannels, allTimezones } = buildGuide(new Date());

@@ -1,69 +1,54 @@
 <script>
-    import { onDestroy } from 'svelte';
     import { nytvStore } from './store.js';
     import { sortedChannels } from './channelUtils';
     import VideoTv from './VideoTv.svelte';
 
-    let selectedTv;
-
-    const unsubscribe = nytvStore.subscribe(state => {
-        selectedTv = sortedChannels[state.selectedChannel];
-    });
-
-    onDestroy(unsubscribe);
+    $: selectedTv = sortedChannels[$nytvStore.selectedChannel];
 </script>
 
-<div class="tv" class:tv--redirect={'redirect' in selectedTv}>
-    {#if 'video' in selectedTv}
+<div class="tv">
+    {#if selectedTv.video}
         {#key selectedTv.video}
             <VideoTv {selectedTv} />
         {/key}
-    {:else if 'redirect' in selectedTv}
-        <div class="tv-align">
-            <a class="tv-redirect-button" href={selectedTv.redirect} target="_blank">Open in a separate tab</a>
-        </div>
-    {:else}
-        <iframe src={selectedTv.url} class="tv-frame" title={selectedTv.title}></iframe>
+    {:else if selectedTv.url}
+        <iframe src={selectedTv.url} title={selectedTv.title}
+                allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen></iframe>
     {/if}
+    <div class="source" class:external={!selectedTv.video && !selectedTv.url}>
+        <a href={selectedTv.source} target="_blank" rel="noopener noreferrer">
+            {selectedTv.title} · Открыть на сайте ↗
+        </a>
+    </div>
 </div>
 
 <style>
     .tv {
+        display: flex;
+        flex-direction: column;
         height: 100%;
-        width: 100%;
         background: black;
-        box-sizing: border-box;
     }
 
-    .tv--redirect {
-        background: #f4f4f4;
-    }
-
-    .tv-align {
-      width: 100%;
-      height: 100%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .tv-redirect-button {
-      border: 2px #111111 solid;
-      border-radius: 5px;
-      padding: 5px 7px;
-      background-color: white;
-      transition: 0.3s all;
-    }
-
-    .tv-redirect-button:hover {
-      text-decoration: none;
-      background-color: ghostwhite;
-      box-shadow: #666666 2px 2px 7px 0;
-    }
-
-    .tv-frame {
+    iframe, .tv :global(.tv-video) {
         width: 100%;
-        height: 100%;
+        flex: 1;
+        min-height: 0;
         border: 0;
+    }
+
+    .source {
+        padding: 0.6em;
+        text-align: center;
+        font-size: 14px;
+    }
+
+    .external {
+        margin: auto;
+        font-size: 18px;
+    }
+
+    a {
+        color: lightsteelblue;
     }
 </style>

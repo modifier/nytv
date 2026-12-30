@@ -7,11 +7,13 @@
 		switch (event.key) {
 			case 'ArrowUp':
 			case 'ArrowLeft':
+				event.preventDefault();
 				nytvStore.prevChannel();
 				break;
 
 			case 'ArrowDown':
 			case 'ArrowRight':
+				event.preventDefault();
 				nytvStore.nextChannel();
 		}
 	}
@@ -51,6 +53,7 @@
 	}
 
 	.tv {
-		flex: 1 0 auto;
+		flex: 1;
+		min-width: 0;
 	}
 </style>
