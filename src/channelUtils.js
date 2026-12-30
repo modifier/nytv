@@ -20,7 +20,11 @@ function formatOffset(minutes) {
 export function buildGuide(date) {
     const sortedChannels = channels
         .filter(channel => !channel.expires || date < new Date(channel.expires))
-        .map(channel => ({ ...channel, offset: getOffset(channel.timezoneName, date) }))
+        .map(channel => ({
+            ...channel,
+            external: !channel.video && !channel.url,
+            offset: getOffset(channel.timezoneName, date)
+        }))
         .sort((a, b) => b.offset - a.offset);
 
     const groups = new Map();

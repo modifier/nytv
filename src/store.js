@@ -9,18 +9,23 @@ function createNyTvStore() {
         needToScrollIntoView: true
     });
 
-    function select(channelId, needToScrollIntoView) {
-        const count = sortedChannels.length;
-        const selectedChannel = (channelId + count) % count;
+    function select(selectedChannel, needToScrollIntoView) {
         localStorage.setItem('selectedChannelUrl', sortedChannels[selectedChannel].source);
         return { selectedChannel, needToScrollIntoView };
+    }
+
+    function step(direction) {
+        update(state => {
+            const count = sortedChannels.length;
+            return select((state.selectedChannel + direction + count) % count, true);
+        });
     }
 
     return {
         subscribe,
         setChannel: id => update(() => select(id, false)),
-        nextChannel: () => update(state => select(state.selectedChannel + 1, true)),
-        prevChannel: () => update(state => select(state.selectedChannel - 1, true)),
+        nextChannel: () => step(1),
+        prevChannel: () => step(-1),
         resetScrollIntoView: () => update(state => ({
             ...state,
             needToScrollIntoView: false,

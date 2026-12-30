@@ -14,41 +14,53 @@
     {:else if selectedTv.url}
         <iframe src={selectedTv.url} title={selectedTv.title}
                 allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen></iframe>
+    {:else}
+        <div class="external" aria-live="polite">
+            <h2>Внешний сайт</h2>
+            <a href={selectedTv.source} target="_blank" rel="noopener noreferrer">
+                Открыть «{selectedTv.title}» ↗
+            </a>
+        </div>
     {/if}
-    <div class="source" class:external={!selectedTv.video && !selectedTv.url}>
-        <a href={selectedTv.source} target="_blank" rel="noopener noreferrer">
-            {selectedTv.title} · Открыть на сайте ↗
-        </a>
-    </div>
 </div>
 
 <style>
     .tv {
-        display: flex;
-        flex-direction: column;
         height: 100%;
         background: black;
     }
 
-    iframe, .tv :global(.tv-video) {
+    iframe {
+        display: block;
         width: 100%;
-        flex: 1;
-        min-height: 0;
+        height: 100%;
         border: 0;
     }
 
-    .source {
-        padding: 0.6em;
-        text-align: center;
-        font-size: 14px;
-    }
-
     .external {
-        margin: auto;
-        font-size: 18px;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        color: white;
     }
 
-    a {
-        color: lightsteelblue;
+    h2 {
+        margin: 0 0 0.6em;
+        font-size: clamp(24px, 4vw, 56px);
+    }
+
+    .external a {
+        padding: 0.75em 1.25em;
+        border-radius: 6px;
+        color: #111;
+        background: lightsteelblue;
+    }
+
+    .external a:hover {
+        background: white;
+        text-decoration: none;
     }
 </style>
