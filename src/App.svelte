@@ -1,5 +1,6 @@
 <script>
 	import { nytvStore } from './store.js';
+	import RainControl from './RainControl.svelte';
 	import Timezones from './Timezones.svelte';
 	import Tv from './Tv.svelte';
 
@@ -24,6 +25,7 @@
 <main>
 	<div class="main-content">
 		<aside class="channels">
+			<RainControl/>
 			<Timezones/>
 		</aside>
 		<section class="tv">
@@ -47,6 +49,8 @@
 	}
 
 	.channels {
+		display: flex;
+		flex-direction: column;
 		flex: 0 0 12em;
 		box-sizing: border-box;
 		height: 100%;

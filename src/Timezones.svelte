@@ -16,6 +16,7 @@
         display: flex;
         flex-direction: column;
         overflow: auto;
-        height: 100%;
+        flex: 1;
+        min-height: 0;
     }
 </style>

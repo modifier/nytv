@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "scripts": {
     "build": "rollup -c",
-    "test": "node --experimental-default-type=module scripts/checkChannels.mjs",
+    "test": "node --experimental-default-type=module scripts/checkChannels.mjs && node --experimental-default-type=module scripts/checkRain.mjs",
     "dev": "rollup -c -w",
     "start": "sirv public"
   },

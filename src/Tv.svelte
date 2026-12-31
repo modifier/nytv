@@ -2,12 +2,17 @@
     import { nytvStore } from './store.js';
     import { sortedChannels } from './channelUtils';
     import VideoTv from './VideoTv.svelte';
+    import RainPlayer from './RainPlayer.svelte';
 
     $: selectedTv = sortedChannels[$nytvStore.selectedChannel];
 </script>
 
 <div class="tv">
-    {#if selectedTv.video}
+    {#if $nytvStore.selectedChannel === null}
+        {#key $nytvStore.rainStart}
+            <RainPlayer start={$nytvStore.rainStart} />
+        {/key}
+    {:else if selectedTv.video}
         {#key selectedTv.video}
             <VideoTv {selectedTv} />
         {/key}
